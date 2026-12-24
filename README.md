@@ -1,5 +1,7 @@
 # Resilient 3D Object Detection under LiDAR Beam Sparsity
 
+> *Resilient 3D object detection under LiDAR beam sparsity: structured scan-line supervision and recall-preserving soft camera–LiDAR gating (PointPillars / SECONDNet, KITTI 3,769 frames, 3-seed).*
+>
 > 结构化扫描线监督（structured scan-line supervision）+ 零重训 Camera–LiDAR 软门控后融合（soft 2D–3D gating）。
 > 基于 OpenPCDet，在 KITTI validation 全量 **3,769 帧**上完成 PointPillars / SECONDNet 双架构、3 种子（666/667/668）对称对照。
 

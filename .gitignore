@@ -55,6 +55,13 @@ paper/build/
 *.out
 *.synctex.gz
 
+# ---- 个人简历与材料（不随项目仓库分发）----
+resume_assets/
+*简历*.html
+*简历*.pdf
+resume/
+resume_*
+
 # ---- 系统 / 编辑器 ----
 .DS_Store
 Thumbs.db
