@@ -1,0 +1,70 @@
+{
+  "experiment": "conference_second_3seed_20261216",
+  "architecture": "SECONDNet",
+  "base_config": "cfgs/kitti_models/second.yaml",
+  "seeds": [
+    666,
+    667,
+    668
+  ],
+  "new_seeds": [
+    667,
+    668
+  ],
+  "arms": [
+    "S0_plain",
+    "S1_uniform_dropout",
+    "S2_A2_nofilter"
+  ],
+  "run_order": [
+    "seed667_S0_plain",
+    "seed667_S1_uniform_dropout",
+    "seed667_S2_A2_nofilter",
+    "seed668_S0_plain",
+    "seed668_S1_uniform_dropout",
+    "seed668_S2_A2_nofilter"
+  ],
+  "training": {
+    "epochs": 80,
+    "updates_per_epoch": 928,
+    "total_updates": 74240,
+    "batch_size": 4,
+    "workers": 4,
+    "precision": "FP32",
+    "optimizer": "adam_onecycle",
+    "peak_lr": 0.003,
+    "grad_norm_clip": 10.0,
+    "checkpoint": "atomic complete-epoch model+optimizer+wrapper+RNG; final epoch80 only"
+  },
+  "expected_initial_hashes": {
+    "666": "187f78c5b150ca1db3f73e04a8193d4cb0c210ce1a5605f1056a28801e7171f4",
+    "667": "453a7a473b050099710e9a8d0de7bf301885d6f5b1c54899e476323acf3b127b",
+    "668": "12e750cf615f534219b6e0257f6cce7d3f1e3f9a8408d82e1c27d0f210039534"
+  },
+  "parameter_count": 5325576,
+  "evaluation": {
+    "frames": 3769,
+    "conditions": [
+      "full_clean3769",
+      "lidar32",
+      "lidar16",
+      "range_decay"
+    ],
+    "cam_variants": [
+      "frcnn_mv3_800_fp32",
+      "frcnn_mv3_800_fp16",
+      "frcnn_mv3_320_fp32",
+      "ssdlite_mv3_320_fp32"
+    ],
+    "primary_cam": "frcnn_mv3_800_fp32",
+    "methods": [
+      "Raw",
+      "TempScale_OOF",
+      "HardVeto_2D",
+      "SoftFusion_2D"
+    ],
+    "fp_at_r": "paired per seed against same-seed same-condition S0_plain Raw score>=0.3 TP",
+    "temp_scale": "3-fold drive-disjoint OOF clean NLL fit transferred zero-refit to all conditions",
+    "aggregation": "3-seed sample mean and sample SD (ddof=1) across seeds 666, 667, 668"
+  }
+}

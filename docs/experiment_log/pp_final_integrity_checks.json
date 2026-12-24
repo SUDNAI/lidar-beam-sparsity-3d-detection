@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "git_diff_unchanged": true,
+  "baseline_git_diff_sha256": "2f7330baea2fdcfe99fecf3cc043ae1f95e051e2333e7f8520b6b465174e4111",
+  "training": [
+    {
+      "seed": 667,
+      "arm": "A2_nofilter",
+      "epochs": 80,
+      "updates": 74240,
+      "weights_sha256": "d3447149f695e9dddac75d18b90b9f138c76fcadff2ecd0a8bd799f5c2e215af"
+    },
+    {
+      "seed": 668,
+      "arm": "A2_nofilter",
+      "epochs": 80,
+      "updates": 74240,
+      "weights_sha256": "678e3d4ed005230cf5b2adbf74faca795b9bdc1d0850064739143eb01ca1a548"
+    }
+  ],
+  "official_ap_checks": 16,
+  "reference_replay_checks": 126,
+  "per_seed_rows": 162,
+  "summary_rows": 54,
+  "delta_rows": 36,
+  "gates": {
+    "A2_nofilter_3seed": false
+  },
+  "verified_unix": 1797348000.9776773
+}

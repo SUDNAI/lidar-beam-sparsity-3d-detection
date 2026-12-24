@@ -1,0 +1,90 @@
+{
+  "criteria": [
+    {
+      "arm": "A2_nofilter",
+      "criterion": "clean_3seed_mean_AP_vs_plain_ge_minus0.5",
+      "class_name": "Car",
+      "observed_mean_delta": 0.11680237134637157,
+      "improved_seeds": 2,
+      "threshold": -0.5,
+      "passed": true
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "uniform25_3seed_mean_AP_vs_uniform_dropout_ge_minus1.0",
+      "class_name": "Car",
+      "observed_mean_delta": -0.4697033144846993,
+      "improved_seeds": 0,
+      "threshold": -1.0,
+      "passed": true
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "clean_3seed_mean_AP_vs_plain_ge_minus0.5",
+      "class_name": "Pedestrian",
+      "observed_mean_delta": -0.3496565547196629,
+      "improved_seeds": 1,
+      "threshold": -0.5,
+      "passed": true
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "uniform25_3seed_mean_AP_vs_uniform_dropout_ge_minus1.0",
+      "class_name": "Pedestrian",
+      "observed_mean_delta": 0.11739319593935231,
+      "improved_seeds": 2,
+      "threshold": -1.0,
+      "passed": true
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "clean_3seed_mean_AP_vs_plain_ge_minus0.5",
+      "class_name": "Cyclist",
+      "observed_mean_delta": -2.16688306581626,
+      "improved_seeds": 0,
+      "threshold": -0.5,
+      "passed": false
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "uniform25_3seed_mean_AP_vs_uniform_dropout_ge_minus1.0",
+      "class_name": "Cyclist",
+      "observed_mean_delta": -2.6120812434701186,
+      "improved_seeds": 1,
+      "threshold": -1.0,
+      "passed": false
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "lidar16_3seed_mean_AP_vs_uniform_dropout_ge_plus2.0_and_2of3_seeds",
+      "class_name": "Car",
+      "observed_mean_delta": 5.569499491498419,
+      "improved_seeds": 3,
+      "threshold": 2.0,
+      "passed": true
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "lidar16_3seed_mean_AP_vs_uniform_dropout_ge_plus1.0_and_2of3_seeds",
+      "class_name": "Pedestrian",
+      "observed_mean_delta": 4.482881200080321,
+      "improved_seeds": 3,
+      "threshold": 1.0,
+      "passed": true
+    },
+    {
+      "arm": "A2_nofilter",
+      "criterion": "lidar16_3seed_mean_AP_vs_uniform_dropout_ge_plus3.0_and_2of3_seeds",
+      "class_name": "Cyclist",
+      "observed_mean_delta": 7.2834767743270845,
+      "improved_seeds": 3,
+      "threshold": 3.0,
+      "passed": true
+    }
+  ],
+  "arm_pass": {
+    "A2_nofilter_3seed": false
+  },
+  "step5_started": false,
+  "additional_second_seeds_started": false
+}

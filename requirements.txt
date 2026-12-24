@@ -1,0 +1,28 @@
+# 运行依赖（训练 / 推理 / 评测）
+# 框架本体 OpenPCDet（pcdet, train_utils）按官方对应版本单独部署，不在此列。
+# 建议 Python 3.8–3.10；PyTorch 版本需与本机 CUDA 匹配。
+
+# 数值计算
+numpy>=1.21,<2.0
+scipy>=1.7
+easydict>=1.9
+pyyaml>=5.4
+tqdm>=4.60
+# 哈希 / 序列化（标准库外）
+pickle5; python_version < "3.8"
+
+# 深度学习（按本机 CUDA 选择对应 wheel，见 PyTorch 官方索引）
+torch>=1.10
+torchvision>=0.11
+
+# 2D 检测器（torchvision 官方 MobileNetV3-FasterRCNN / SSDLite 权重）
+# torchvision 已含模型定义；预训练权重首次运行自动下载
+
+# 绘图 / 出表
+matplotlib>=3.4
+pandas>=1.3
+
+# 评测 / 几何（OpenPCDet 常用）
+# spconv 为 SECONDNet 稀疏卷积依赖，需按 PyTorch/CUDA 版本安装对应 wheel
+# spconv>=2.1
+# mayaview 可视化可选，不入库

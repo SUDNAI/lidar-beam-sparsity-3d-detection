@@ -1,0 +1,105 @@
+{
+  "experiment": "conference_pp_a2_3seed_20261215_v1",
+  "architecture": "PointPillar",
+  "base_config": "cfgs/kitti_models/pointpillar.yaml",
+  "authorization": "Train PointPillars A2_nofilter for seeds 667 and 668 only; evaluate 3-seed symmetric matrix (666/667/668 x {plain, uniform_dropout, A2_nofilter})",
+  "pp666_protocol_sha256": "1542a36e052f7c9fbd384824a853810ce1a1eb70d27c60a43a6ff45149479bc0",
+  "seeds": [
+    666,
+    667,
+    668
+  ],
+  "new_seeds": [
+    667,
+    668
+  ],
+  "arms": [
+    "plain",
+    "uniform_dropout",
+    "A2_nofilter"
+  ],
+  "training": {
+    "epochs": 80,
+    "updates_per_epoch": 928,
+    "total_updates": 74240,
+    "batch_size": 4,
+    "workers": 4,
+    "precision": "FP32",
+    "optimizer": "adam_onecycle",
+    "peak_lr": 0.003,
+    "grad_norm_clip": 10.0,
+    "checkpoint": "atomic complete-epoch model+optimizer+RNG; incomplete epoch rolls back; final epoch80 only"
+  },
+  "augmentation": "same trigger/retention/mask draws as A1 even on discarded uniform branch; separate mode RNG SeedSequence([20261213,torch.initial_seed(),2]); triggered uniform/structured=.5/.5; structured stride2/4=.5/.5; random phase in[0,stride)",
+  "ring": "exact existing scan unfolding on raw ordered scans before FOV/DB/world augmentation; extra temporary channel survives sampling, transform, range and shuffle; strip before voxelization; network remains4features",
+  "database": "GT donor crop ringIDs recovered with exact source CPU box membership and verified crop xyzi equality; new5column DB copy in OUT only; donor IDs retained under road-plane/world transforms; this is source-ring augmentation, not re-rendered recipient sensor physics",
+  "cache": {
+    "path": "output/conference_preflight_20261213/cache",
+    "reuse_only": true
+  },
+  "expected_initial_hashes": {
+    "666": "7d165ef45aacc6bf5ce5ae2d7ef1312023e81d66c5be402cad51c0daf4eb4a9e",
+    "667": "880c54ad3c0bcced094f7bfbf5bda89904f2b64f1f2ef4107137894e04814b48",
+    "668": "94f1002846516bb4e8c2faff8f000970a37bef446796a78eb103a71c64382860"
+  },
+  "parameter_count": 4834888,
+  "evaluation": {
+    "seeds": [
+      666,
+      667,
+      668
+    ],
+    "arms": [
+      "plain",
+      "uniform_dropout",
+      "A2_nofilter"
+    ],
+    "groups": {
+      "full_clean3769": [
+        "full_clean3769"
+      ],
+      "lidar64_fixed500": [
+        "lidar64"
+      ],
+      "uniform25_fixed500": [
+        "uniform25_17",
+        "uniform25_29",
+        "uniform25_43"
+      ],
+      "lidar32_fixed500": [
+        "lidar32"
+      ],
+      "lidar16_fixed500": [
+        "lidar16"
+      ],
+      "range_decay_fixed500": [
+        "range_decay"
+      ]
+    },
+    "conditions": [
+      "full_clean3769",
+      "lidar64",
+      "uniform25_17",
+      "uniform25_29",
+      "uniform25_43",
+      "lidar32",
+      "lidar16",
+      "range_decay"
+    ],
+    "KittiDataset": "original stock class, original pointpillar.yaml, training=False; only instance get_lidar input provider applies frozen raw masks; no GT filter/ring channel; batch=4/workers=2",
+    "metrics": "KITTI Moderate 3D AP_R40 .7/.5/.5; Raw scores; fixed score>=.3 counts; 3-seed sample mean +- SD (ddof=1)",
+    "reference": "same-seed, same-condition plain epoch80 score>=.3 TP/fixed-valid-GT; minimum FP over exact saved-score events; unreachable=N/A (mean/SD only if all 3 seeds reachable)",
+    "selection": "only final epoch80, no validation-based checkpoint selection"
+  },
+  "frozen_gates": {
+    "clean": "All classes full_clean3769 3-seed mean A2_nofilter AP >= plain AP - 0.5pp",
+    "uniform25": "All classes uniform25_fixed500 3-seed mean A2_nofilter AP >= uniform_dropout AP - 1.0pp",
+    "lidar16": "lidar16_fixed500 3-seed mean A2_nofilter - uniform_dropout: Car >= +2.0pp (>=2/3 seeds), Pedestrian >= +1.0pp (>=2/3 seeds), Cyclist >= +3.0pp (>=2/3 seeds)"
+  },
+  "stop": "Stop after report, verification, and Windows mirror; Step 5 requires a later user decision",
+  "limitations": [
+    "3 training seeds provide sample SD rather than asymptotic confidence intervals",
+    "previously examined development 3769/500 KITTI val split, not a fresh blind test",
+    "donor ring IDs under DB placement are not receiver-view ray tracing"
+  ]
+}

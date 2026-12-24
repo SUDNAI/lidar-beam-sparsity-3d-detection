@@ -1,0 +1,63 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Jupyter / IPython ----
+.ipynb_checkpoints/
+.ipython/
+
+# ---- 模型权重与大文件（不随仓库分发）----
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.bin
+*.safetensors
+checkpoints/**
+!checkpoints/README.md
+
+# ---- 冒烟测试临时环境（venv 与缓存，不入库）----
+.smoke_test/
+*.smoke_test/
+
+# ---- 预测 / IoU / 特征缓存 ----
+predictions/
+overlaps/
+features/
+cache/
+*.cache
+
+# ---- 数据与中间产物 ----
+data/
+kitti/
+*.log
+logs/
+
+# ---- 论文稿（未投稿，暂不公开；接收后再解除跟踪）----
+paper/
+
+# ---- 论文编译中间产物（保留 tex 源与最终 PDF 可选）----
+paper/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+
+# ---- 系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

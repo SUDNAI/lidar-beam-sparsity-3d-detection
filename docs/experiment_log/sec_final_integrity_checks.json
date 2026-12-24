@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "git_diff_unchanged": true,
+  "baseline_git_diff_sha256": "2f7330baea2fdcfe99fecf3cc043ae1f95e051e2333e7f8520b6b465174e4111",
+  "total_training_exposures": 1781760,
+  "inference_runs": 24,
+  "official_ap_checks": 18,
+  "seed666_replay_max_diff": 0.0,
+  "verified_unix": 1797523451.2665915
+}

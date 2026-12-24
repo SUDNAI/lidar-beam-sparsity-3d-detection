@@ -1,0 +1,283 @@
+{
+  "passed": true,
+  "smoke": false,
+  "benchmark_frames": 100,
+  "repeats": 3,
+  "warmup_frames": 10,
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "cam_2d": {
+    "frcnn_mv3_800_fp32": {
+      "ckpt_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+      "samples": 300,
+      "preprocess_mean_ms": 1.6861524895648472,
+      "forward_mean_ms": 22.66441738679229,
+      "d2h_mean_ms": 0.16991237391872951,
+      "total_mean_ms": 24.520482250275865,
+      "total_p50_ms": 22.85337500507012,
+      "total_p95_ms": 36.11382125091041,
+      "fps": 40.78223216791544
+    },
+    "frcnn_mv3_800_fp16": {
+      "ckpt_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+      "samples": 300,
+      "preprocess_mean_ms": 1.7057266344393913,
+      "forward_mean_ms": 23.29744102850479,
+      "d2h_mean_ms": 0.16334242061323798,
+      "total_mean_ms": 25.166510083557416,
+      "total_p50_ms": 23.229382000863552,
+      "total_p95_ms": 35.81601864862023,
+      "fps": 39.73534656493162
+    },
+    "frcnn_mv3_320_fp32": {
+      "ckpt_sha256": "907ea3f91ff92242bc1baea8049276a3e76bca48ce7560bd268cc029f37977b5",
+      "samples": 300,
+      "preprocess_mean_ms": 1.697855400076757,
+      "forward_mean_ms": 18.512148249331705,
+      "d2h_mean_ms": 0.15917576296487823,
+      "total_mean_ms": 20.36917941237334,
+      "total_p50_ms": 18.424276509904303,
+      "total_p95_ms": 31.421560629678428,
+      "fps": 49.093779369067065
+    },
+    "ssdlite_mv3_320_fp32": {
+      "ckpt_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+      "samples": 300,
+      "preprocess_mean_ms": 1.7332867335062474,
+      "forward_mean_ms": 29.453540596878156,
+      "d2h_mean_ms": 0.1725033467907148,
+      "total_mean_ms": 31.35933067717512,
+      "total_p50_ms": 28.895133000332862,
+      "total_p95_ms": 42.767307846224874,
+      "fps": 31.88843570337583
+    }
+  },
+  "det_3d": {
+    "pp_A2_nofilter__full_clean3769": {
+      "samples": 300,
+      "preprocess_mean_ms": 8.347398606420029,
+      "forward_mean_ms": 19.084343983170886,
+      "post_mean_ms": 0.5778779071018411,
+      "total_mean_ms": 28.009620496692758,
+      "total_p50_ms": 27.85641999798827,
+      "total_p95_ms": 30.603776649513748,
+      "fps": 35.70201888733463
+    },
+    "pp_A2_nofilter__lidar16": {
+      "samples": 300,
+      "preprocess_mean_ms": 5.5760512764876085,
+      "forward_mean_ms": 18.58849831012776,
+      "post_mean_ms": 0.5886740405306531,
+      "total_mean_ms": 24.753223627146024,
+      "total_p50_ms": 24.404316500294954,
+      "total_p95_ms": 27.07529333565617,
+      "fps": 40.39877856164697
+    },
+    "second_S2_A2_nofilter__full_clean3769": {
+      "samples": 300,
+      "preprocess_mean_ms": 7.5226477507385425,
+      "forward_mean_ms": 32.539359140209854,
+      "post_mean_ms": 0.5874103627866134,
+      "total_mean_ms": 40.64941725373501,
+      "total_p50_ms": 40.2667814923916,
+      "total_p95_ms": 44.73678722279146,
+      "fps": 24.600598669298673
+    },
+    "second_S2_A2_nofilter__lidar16": {
+      "samples": 300,
+      "preprocess_mean_ms": 4.375352653150912,
+      "forward_mean_ms": 30.8762986039316,
+      "post_mean_ms": 0.5863103996186206,
+      "total_mean_ms": 35.83796165670113,
+      "total_p50_ms": 35.06426900275983,
+      "total_p95_ms": 40.685333793226164,
+      "fps": 27.903372674461686
+    }
+  },
+  "fusion_cpu": {
+    "samples": 300,
+    "projection_mean_ms": 0.875796404046317,
+    "mapping_assoc_mean_ms": 0.5603120572050102,
+    "total_mean_ms": 1.436108461251327,
+    "total_p50_ms": 1.0410764953121543,
+    "total_p95_ms": 3.660469969327107
+  },
+  "end_to_end": [
+    {
+      "det_3d_condition": "pp_A2_nofilter__full_clean3769",
+      "cam_variant": "frcnn_mv3_800_fp32",
+      "det_3d_mean_ms": 28.009620496692758,
+      "cam_2d_mean_ms": 24.520482250275865,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 53.96621120821995,
+      "seq_fps": 18.530113150646443,
+      "parallel_est_ms": 29.445728957944084,
+      "parallel_est_fps": 33.96078261225089
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__full_clean3769",
+      "cam_variant": "frcnn_mv3_800_fp16",
+      "det_3d_mean_ms": 28.009620496692758,
+      "cam_2d_mean_ms": 25.166510083557416,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 54.6122390415015,
+      "seq_fps": 18.31091377227858,
+      "parallel_est_ms": 29.445728957944084,
+      "parallel_est_fps": 33.96078261225089
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__full_clean3769",
+      "cam_variant": "frcnn_mv3_320_fp32",
+      "det_3d_mean_ms": 28.009620496692758,
+      "cam_2d_mean_ms": 20.36917941237334,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 49.81490837031743,
+      "seq_fps": 20.074311741499802,
+      "parallel_est_ms": 29.445728957944084,
+      "parallel_est_fps": 33.96078261225089
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__full_clean3769",
+      "cam_variant": "ssdlite_mv3_320_fp32",
+      "det_3d_mean_ms": 28.009620496692758,
+      "cam_2d_mean_ms": 31.35933067717512,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 60.80505963511921,
+      "seq_fps": 16.445999823054684,
+      "parallel_est_ms": 32.795439138426445,
+      "parallel_est_fps": 30.49204481693612
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__lidar16",
+      "cam_variant": "frcnn_mv3_800_fp32",
+      "det_3d_mean_ms": 24.753223627146024,
+      "cam_2d_mean_ms": 24.520482250275865,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 50.70981433867322,
+      "seq_fps": 19.720048535799158,
+      "parallel_est_ms": 26.18933208839735,
+      "parallel_est_fps": 38.18348618531702
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__lidar16",
+      "cam_variant": "frcnn_mv3_800_fp16",
+      "det_3d_mean_ms": 24.753223627146024,
+      "cam_2d_mean_ms": 25.166510083557416,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 51.35584217195477,
+      "seq_fps": 19.47198133080361,
+      "parallel_est_ms": 26.60261854480874,
+      "parallel_est_fps": 37.59028451712852
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__lidar16",
+      "cam_variant": "frcnn_mv3_320_fp32",
+      "det_3d_mean_ms": 24.753223627146024,
+      "cam_2d_mean_ms": 20.36917941237334,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 46.5585115007707,
+      "seq_fps": 21.478349882028482,
+      "parallel_est_ms": 26.18933208839735,
+      "parallel_est_fps": 38.18348618531702
+    },
+    {
+      "det_3d_condition": "pp_A2_nofilter__lidar16",
+      "cam_variant": "ssdlite_mv3_320_fp32",
+      "det_3d_mean_ms": 24.753223627146024,
+      "cam_2d_mean_ms": 31.35933067717512,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 57.54866276557247,
+      "seq_fps": 17.376598376812908,
+      "parallel_est_ms": 32.795439138426445,
+      "parallel_est_fps": 30.49204481693612
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__full_clean3769",
+      "cam_variant": "frcnn_mv3_800_fp32",
+      "det_3d_mean_ms": 40.64941725373501,
+      "cam_2d_mean_ms": 24.520482250275865,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 66.6060079652622,
+      "seq_fps": 15.013660637363849,
+      "parallel_est_ms": 42.08552571498634,
+      "parallel_est_fps": 23.761138372661637
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__full_clean3769",
+      "cam_variant": "frcnn_mv3_800_fp16",
+      "det_3d_mean_ms": 40.64941725373501,
+      "cam_2d_mean_ms": 25.166510083557416,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 67.25203579854374,
+      "seq_fps": 14.86943834675193,
+      "parallel_est_ms": 42.08552571498634,
+      "parallel_est_fps": 23.761138372661637
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__full_clean3769",
+      "cam_variant": "frcnn_mv3_320_fp32",
+      "det_3d_mean_ms": 40.64941725373501,
+      "cam_2d_mean_ms": 20.36917941237334,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 62.45470512735968,
+      "seq_fps": 16.011603896948472,
+      "parallel_est_ms": 42.08552571498634,
+      "parallel_est_fps": 23.761138372661637
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__full_clean3769",
+      "cam_variant": "ssdlite_mv3_320_fp32",
+      "det_3d_mean_ms": 40.64941725373501,
+      "cam_2d_mean_ms": 31.35933067717512,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 73.44485639216146,
+      "seq_fps": 13.615657366942948,
+      "parallel_est_ms": 42.08552571498634,
+      "parallel_est_fps": 23.761138372661637
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__lidar16",
+      "cam_variant": "frcnn_mv3_800_fp32",
+      "det_3d_mean_ms": 35.83796165670113,
+      "cam_2d_mean_ms": 24.520482250275865,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 61.79455236822833,
+      "seq_fps": 16.18265626460222,
+      "parallel_est_ms": 37.27407011795246,
+      "parallel_est_fps": 26.8283017345714
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__lidar16",
+      "cam_variant": "frcnn_mv3_800_fp16",
+      "det_3d_mean_ms": 35.83796165670113,
+      "cam_2d_mean_ms": 25.166510083557416,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 62.44058020150988,
+      "seq_fps": 16.015225943973835,
+      "parallel_est_ms": 37.27407011795246,
+      "parallel_est_fps": 26.8283017345714
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__lidar16",
+      "cam_variant": "frcnn_mv3_320_fp32",
+      "det_3d_mean_ms": 35.83796165670113,
+      "cam_2d_mean_ms": 20.36917941237334,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 57.643249530325804,
+      "seq_fps": 17.34808512961965,
+      "parallel_est_ms": 37.27407011795246,
+      "parallel_est_fps": 26.8283017345714
+    },
+    {
+      "det_3d_condition": "second_S2_A2_nofilter__lidar16",
+      "cam_variant": "ssdlite_mv3_320_fp32",
+      "det_3d_mean_ms": 35.83796165670113,
+      "cam_2d_mean_ms": 31.35933067717512,
+      "fusion_cpu_mean_ms": 1.436108461251327,
+      "seq_total_ms": 68.63340079512757,
+      "seq_fps": 14.570165377423525,
+      "parallel_est_ms": 37.27407011795246,
+      "parallel_est_fps": 26.8283017345714
+    }
+  ],
+  "note": "parallel_est_ms = max(T_3D, T_2D) + T_fusion is analytical assuming separate stream/process concurrency without GPU contention overhead."
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "full_clean3769",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "lidar64",
+    "official_AP_max_abs_diff": 0.0,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "uniform25_17",
+    "official_AP_max_abs_diff": 0.0,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "uniform25_29",
+    "official_AP_max_abs_diff": 3.552713678800501e-15,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "uniform25_43",
+    "official_AP_max_abs_diff": 2.1316282072803006e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "lidar32",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "lidar16",
+    "official_AP_max_abs_diff": 7.105427357601002e-15,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 667,
+    "arm": "A2_nofilter",
+    "condition": "range_decay",
+    "official_AP_max_abs_diff": 3.552713678800501e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "full_clean3769",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "lidar64",
+    "official_AP_max_abs_diff": 2.842170943040401e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "uniform25_17",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "uniform25_29",
+    "official_AP_max_abs_diff": 7.105427357601002e-15,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "uniform25_43",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "lidar32",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "lidar16",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  },
+  {
+    "seed": 668,
+    "arm": "A2_nofilter",
+    "condition": "range_decay",
+    "official_AP_max_abs_diff": 1.4210854715202004e-14,
+    "fixed03_sample_counts_exact": true
+  }
+]
