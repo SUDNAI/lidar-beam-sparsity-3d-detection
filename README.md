@@ -128,17 +128,13 @@ pip install -r requirements.txt
    - 评测：`evaluate.py`（PP）/ `evaluate_3seed_full3769.py`（SECOND，含 2D 融合四基线与温度缩放）。
 3. **出表/出图**：`report.py` / `report_and_update_paper.py` 生成汇总与误差棒图；论文图重绘用根目录 `scripts/redraw_fig3.py`、`redraw_fig4.py`（读取 `results/tables/`）。
 
-### 5.5 论文编译（本地，不入库）
-
-`paper/` 内用 pdfLaTeX（或 tectonic）编译：`main.tex` + `references.bib` + `tables/` + `figures/`；核查双栏页数、图表浮动与参考文献。论文稿已被 `.gitignore` 排除，未投稿前不随公开仓库发布；当前作者块为双盲占位，投稿前按目标会议规则替换。
-
-### 5.6 结果对照口径
+### 5.5 结果对照口径
 
 - 论文主表（`paper/tables/tab1_main_3769.tex`）为**全量 3,769 帧**评测。
 - `results/tables/pp_summary_3seed.csv` 中 `lidar16_fixed500` 等 `*_fixed500` 为 **500 帧抽样**，不可与全量口径混用。
 - 每个汇总数字应可回溯到 `results/raw_logs/` 对应逐种子明细。
 
-### 5.7 冒烟测试（不依赖框架/数据）
+### 5.6 冒烟测试（不依赖框架/数据）
 
 隔离 venv 下验证文档、配置、结果数据与图件重绘自洽；详见 `docs/SMOKE_TEST_REPORT.md`。
 
@@ -151,7 +147,7 @@ python -m venv .smoke_test/venv
 
 > 训练/推理/评测主链路依赖 torch、spconv、OpenPCDet 与 KITTI 数据/权重，需在完整环境复跑，不在本测试覆盖范围。
 
-## 6. 已知边界与负结果（如实披露）
+## 6. 已知边界与负结果
 
 - 3 个种子仅刻画初始化稳定性与样本 SD，**不构成渐近显著性检验**。
 - 评测在已考察的 KITTI val 划分上完成，非全新盲测集。
@@ -159,20 +155,3 @@ python -m venv .smoke_test/venv
 - PointPillars `A2_nofilter` 未通过预设 Clean-64 与 Uniform-25% Cyclist 门槛（Clean Cyclist −2.17 pp；叠加软融合后 −2.83 pp vs Plain）；该权衡保留在论文 Limitations 与结论中，不做隐瞒。
 - 2D 检测器使用 torchvision 官方 MobileNetV3-FasterRCNN（4 个同框架变体公平对比），COCO 无原生 Cyclist 类，`person+bicycle` 几何配对存在约 40% 漏配；原生带 Cyclist 类的 KITTI 2D 检测器是后续工程方向。
 
-## 7. 当前状态与待办
-
-- [x] 归集各 `OpenPCDet_conference_*` 目录最终结果到 `results/`，保证表格数字可回溯原始日志。
-- [x] 归集 `configs/` 与 `scripts/`，路径改为环境变量，补 `requirements.txt` 与复现说明。
-- [ ] 补全 `checkpoints/` 权重路径与哈希（或明确不随仓库分发）。
-- [ ] 本地/Overleaf 编译 `paper/main.tex`，导出正式 PDF，核对页数与排版。
-- [ ] 按目标会议双盲规则处理作者块与单位（当前为占位）。
-- [ ] 择 1–2 张最有代表性的定性案例图放入 `assets/`。
-- [ ] 干净环境冒烟：按第 5 节跑通一条最小评测链路，验证复现命令可执行。
-- [ ] 会议接收后再考虑预印本公开；此前不挂 arXiv。
-
-## 8. 相关文档
-
-- `docs/PAPER_3SEED_UPGRADE_LOG.md`：SECONDNet 3 种子逐工况数字核对表。
-- `docs/RESUME_BULLETS.md`：可直接用于简历的量化项目条目与面试问答。
-- `docs/SMOKE_TEST_REPORT.md`：干净环境冒烟测试记录与未覆盖项。
-- 写作策略与审稿问答手册（`OUTLINE_AND_STRATEGY.md`）在本地 `paper/`，不随公开仓库发布。
